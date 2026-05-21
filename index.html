@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FixFlow — Run your trade business in 3 taps</title>
+<meta name="description" content="The simple job management app built for solo plumbers, electricians, and HVAC techs. No paperwork. No chasing invoices. Just work."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d0d0d;
+  --ink2:#3a3a3a;
+  --ink3:#6b6b6b;
+  --surface:#f5f2ed;
+  --white:#ffffff;
+  --accent:#e85d26;
+  --accent2:#1a472a;
+  --accent3:#f5c842;
+  --border:#d8d3cb;
+  --r:12px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--surface);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 40px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+  position:sticky;top:0;z-index:100;
+}
+.logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:22px;
+  letter-spacing:-0.5px;
+  color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+}
+.logo-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+  display:inline-block;
+}
+.nav-cta{
+  background:var(--ink);color:var(--white);
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;
+  padding:10px 20px;border-radius:var(--r);
+  text-decoration:none;border:none;cursor:pointer;
+  transition:opacity .15s;
+}
+.nav-cta:hover{opacity:.8}
+
+/* HERO */
+.hero{
+  max-width:1100px;margin:0 auto;
+  padding:80px 40px 60px;
+  display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;
+}
+.hero-eyebrow{
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:20px;display:flex;align-items:center;gap:8px;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(40px,5.5vw,68px);
+  font-weight:800;line-height:1.05;
+  letter-spacing:-2px;
+  color:var(--ink);
+  margin-bottom:24px;
+}
+h1 em{
+  font-style:normal;
+  color:var(--accent);
+  position:relative;
+}
+.hero-sub{
+  font-size:18px;line-height:1.7;color:var(--ink2);font-weight:300;
+  max-width:500px;margin-bottom:36px;
+}
+.hero-trades{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;
+}
+.trade-pill{
+  font-size:13px;font-weight:500;padding:6px 14px;
+  border-radius:100px;border:1px solid var(--border);
+  color:var(--ink2);background:var(--white);
+}
+
+/* FORM CARD */
+.form-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:36px 32px;
+  box-shadow:0 4px 40px rgba(0,0,0,.07);
+}
+.form-title{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:22px;
+  margin-bottom:6px;letter-spacing:-.5px;
+}
+.form-sub{font-size:14px;color:var(--ink3);margin-bottom:24px;line-height:1.5}
+.form-group{margin-bottom:14px}
+.form-group label{
+  display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:6px;
+}
+.form-group input,
+.form-group select{
+  width:100%;padding:13px 16px;
+  border:1px solid var(--border);border-radius:var(--r);
+  font-family:'DM Sans',sans-serif;font-size:15px;color:var(--ink);
+  background:var(--surface);
+  outline:none;transition:border-color .15s;
+  appearance:none;-webkit-appearance:none;
+}
+.form-group input:focus,
+.form-group select:focus{border-color:var(--ink);background:var(--white)}
+.form-group select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b6b6b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:40px;cursor:pointer;
+}
+.submit-btn{
+  width:100%;padding:15px;
+  background:var(--accent);color:var(--white);
+  font-family:'Syne',sans-serif;font-weight:700;font-size:16px;
+  border:none;border-radius:var(--r);cursor:pointer;
+  transition:transform .15s,opacity .15s;
+  margin-top:6px;
+  letter-spacing:-.3px;
+}
+.submit-btn:hover{opacity:.9;transform:translateY(-1px)}
+.submit-btn:active{transform:translateY(0)}
+.form-guarantee{
+  font-size:12px;color:var(--ink3);text-align:center;margin-top:14px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.form-guarantee::before{content:'🔒';font-size:11px}
+.form-count{
+  margin-top:20px;padding-top:20px;border-top:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.avatars{display:flex}
+.avatar{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--white);
+  background:var(--accent2);
+  color:var(--white);font-size:11px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+  margin-left:-8px;font-family:'Syne',sans-serif;
+}
+.avatar:first-child{margin-left:0}
+.avatar.a2{background:#1a3a5c}
+.avatar.a3{background:var(--accent)}
+.avatar.a4{background:#4a1a6b}
+.count-text{font-size:13px;color:var(--ink2);line-height:1.4}
+.count-text strong{font-weight:600;color:var(--ink)}
+
+/* SUCCESS STATE */
+.success-state{
+  display:none;text-align:center;padding:20px 0;
+}
+.success-icon{
+  width:56px;height:56px;border-radius:50%;
+  background:#e8f5e9;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin:0 auto 16px;
+}
+.success-title{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:20px;
+  margin-bottom:8px;color:var(--ink);
+}
+.success-sub{font-size:14px;color:var(--ink3);line-height:1.6}
+
+/* PAIN SECTION */
+.pain{
+  background:var(--ink);color:var(--white);
+  padding:80px 40px;
+}
+.pain-inner{max-width:1100px;margin:0 auto;}
+.section-label{
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:500;color:var(--accent3);margin-bottom:16px;
+}
+.pain h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(30px,4vw,52px);letter-spacing:-1.5px;
+  line-height:1.1;margin-bottom:48px;max-width:700px;
+}
+.pain-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;
+}
+.pain-item{
+  padding:36px 32px;background:rgba(255,255,255,.04);
+  border-right:1px solid rgba(255,255,255,.08);
+  transition:background .2s;
+}
+.pain-item:last-child{border-right:none}
+.pain-item:hover{background:rgba(255,255,255,.08)}
+.pain-quote{
+  font-size:17px;font-weight:300;line-height:1.7;
+  color:rgba(255,255,255,.85);margin-bottom:20px;
+  font-style:italic;
+}
+.pain-who{font-size:13px;font-weight:500;color:var(--accent3)}
+
+/* HOW IT WORKS */
+.how{
+  max-width:1100px;margin:0 auto;padding:80px 40px;
+}
+.how h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(28px,3.5vw,44px);letter-spacing:-1px;
+  margin-bottom:12px;
+}
+.how-sub{font-size:17px;color:var(--ink3);margin-bottom:56px;font-weight:300}
+.steps-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  position:relative;
+}
+.step-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:16px;padding:32px 28px;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.step-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.step-num{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:64px;line-height:1;color:var(--surface);
+  position:absolute;top:16px;right:20px;
+  user-select:none;
+}
+.step-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:20px;
+}
+.step-title{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:18px;
+  margin-bottom:10px;letter-spacing:-.3px;
+}
+.step-desc{font-size:14px;color:var(--ink2);line-height:1.7;font-weight:300}
+
+/* FEATURES */
+.features{
+  background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:80px 40px;
+}
+.features-inner{max-width:1100px;margin:0 auto;}
+.features h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(28px,3.5vw,44px);letter-spacing:-1px;
+  margin-bottom:48px;
+}
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.feature-row{
+  display:flex;gap:16px;padding:24px;
+  border:1px solid var(--border);border-radius:14px;
+  transition:border-color .15s,background .15s;
+}
+.feature-row:hover{border-color:var(--ink);background:var(--surface)}
+.feature-icon{
+  font-size:24px;flex-shrink:0;
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+}
+.feature-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:4px}
+.feature-desc{font-size:13px;color:var(--ink3);line-height:1.6;font-weight:300}
+
+/* PRICING TEASER */
+.pricing{
+  max-width:1100px;margin:0 auto;padding:80px 40px;
+  text-align:center;
+}
+.pricing h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(28px,3.5vw,44px);letter-spacing:-1px;margin-bottom:12px;
+}
+.pricing-sub{font-size:17px;color:var(--ink3);margin-bottom:48px;font-weight:300}
+.pricing-cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.price-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:20px;padding:36px 32px;min-width:260px;flex:1;max-width:320px;
+  text-align:left;transition:transform .2s;
+}
+.price-card:hover{transform:translateY(-4px)}
+.price-card.featured{
+  background:var(--ink);color:var(--white);border-color:var(--ink);
+}
+.price-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink3);margin-bottom:12px}
+.price-card.featured .price-label{color:rgba(255,255,255,.5)}
+.price-amount{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:48px;letter-spacing:-2px;
+  margin-bottom:4px;
+}
+.price-card.featured .price-amount{color:var(--accent3)}
+.price-period{font-size:14px;color:var(--ink3);margin-bottom:24px}
+.price-card.featured .price-period{color:rgba(255,255,255,.5)}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px}
+.price-features li{font-size:14px;display:flex;align-items:flex-start;gap:8px;line-height:1.4;font-weight:300}
+.price-features li::before{content:'✓';font-weight:700;color:var(--accent);flex-shrink:0;margin-top:1px}
+.price-card.featured .price-features li::before{color:var(--accent3)}
+.price-card.featured .price-features li{color:rgba(255,255,255,.8)}
+
+/* FINAL CTA */
+.final-cta{
+  background:var(--accent);
+  padding:80px 40px;text-align:center;
+}
+.final-cta h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(32px,5vw,60px);letter-spacing:-2px;
+  color:var(--white);margin-bottom:16px;line-height:1.05;
+}
+.final-cta p{font-size:18px;color:rgba(255,255,255,.8);margin-bottom:36px;font-weight:300}
+.final-form{display:flex;gap:10px;max-width:480px;margin:0 auto;flex-wrap:wrap}
+.final-form input{
+  flex:1;min-width:200px;padding:15px 18px;
+  border:2px solid rgba(255,255,255,.4);border-radius:var(--r);
+  font-size:15px;font-family:'DM Sans',sans-serif;
+  background:rgba(255,255,255,.15);color:var(--white);outline:none;
+  transition:border-color .15s;
+}
+.final-form input::placeholder{color:rgba(255,255,255,.6)}
+.final-form input:focus{border-color:rgba(255,255,255,.9)}
+.final-form button{
+  padding:15px 24px;background:var(--white);color:var(--accent);
+  font-family:'Syne',sans-serif;font-weight:700;font-size:15px;
+  border:none;border-radius:var(--r);cursor:pointer;
+  transition:opacity .15s;white-space:nowrap;
+}
+.final-form button:hover{opacity:.9}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);padding:28px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;color:var(--ink3);flex-wrap:wrap;gap:12px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.anim{opacity:0;animation:fadeUp .6s ease forwards}
+.anim-1{animation-delay:.1s}
+.anim-2{animation-delay:.2s}
+.anim-3{animation-delay:.3s}
+.anim-4{animation-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:48px 24px 40px}
+  .pain-grid{grid-template-columns:1fr}
+  .pain-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+  .pain-item:last-child{border-bottom:none}
+  .steps-grid{grid-template-columns:1fr}
+  .features-grid{grid-template-columns:1fr}
+  nav{padding:16px 24px}
+  .pain{padding:60px 24px}
+  .how{padding:60px 24px}
+  .features{padding:60px 24px}
+  .pricing{padding:60px 24px}
+  .final-cta{padding:60px 24px}
+  footer{padding:24px}
+}
+@media(max-width:600px){
+  h1{letter-spacing:-1.5px}
+  .pricing-cards{flex-direction:column;align-items:stretch}
+  .price-card{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span class="logo-dot"></span>FixFlow</div>
+  <a href="#waitlist" class="nav-cta">Join the waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow anim anim-1">Built for solo tradespeople</div>
+    <h1 class="anim anim-2">Stop losing jobs to <em>paperwork</em></h1>
+    <p class="hero-sub anim anim-3">FixFlow is the dead-simple job management app for solo plumbers, electricians, and HVAC techs. Send quotes in seconds. Get paid faster. Never forget a follow-up again.</p>
+    <div class="hero-trades anim anim-3">
+      <span class="trade-pill">🔧 Plumbers</span>
+      <span class="trade-pill">⚡ Electricians</span>
+      <span class="trade-pill">❄️ HVAC techs</span>
+      <span class="trade-pill">🏗️ 1–5 person teams</span>
+    </div>
+    <p class="anim anim-4" style="font-size:13px;color:var(--ink3)">No complex setup. No training needed. Works on your phone in 3 taps.</p>
+  </div>
+
+  <!-- WAITLIST FORM -->
+  <div id="waitlist" class="form-card anim anim-3">
+    <div id="form-content">
+      <p class="form-title">Get early access</p>
+      <p class="form-sub">Be first in line when we launch. Early members get 3 months free + locked-in pricing forever.</p>
+      <form id="waitlist-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input type="text" id="name" placeholder="John Smith" required autocomplete="name"/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="john@example.com" required autocomplete="email"/>
+        </div>
+        <div class="form-group">
+          <label for="trade">Your trade</label>
+          <select id="trade" required>
+            <option value="" disabled selected>Select your trade</option>
+            <option>Plumber</option>
+            <option>Electrician</option>
+            <option>HVAC technician</option>
+            <option>Other tradesperson</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">Reserve my free spot →</button>
+      </form>
+      <p class="form-guarantee">No credit card. No spam. Unsubscribe anytime.</p>
+      <div class="form-count">
+        <div class="avatars">
+          <div class="avatar">MK</div>
+          <div class="avatar a2">TP</div>
+          <div class="avatar a3">SB</div>
+          <div class="avatar a4">JO</div>
+        </div>
+        <p class="count-text"><strong>147 tradespeople</strong><br/>already on the waitlist</p>
+      </div>
+    </div>
+    <div class="success-state" id="success">
+      <div class="success-icon">✅</div>
+      <p class="success-title">You're on the list!</p>
+      <p class="success-sub">We'll email you the moment early access opens. Share with a fellow tradesperson and move up the list.</p>
+      <div style="margin-top:20px">
+        <a href="https://twitter.com/intent/tweet?text=I%20just%20joined%20the%20FixFlow%20waitlist%20%E2%80%94%20a%20job%20management%20app%20built%20for%20solo%20tradespeople.%20Check%20it%20out%3A" target="_blank" style="font-size:13px;color:var(--accent);font-weight:500;text-decoration:none">Share on X/Twitter →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN SECTION -->
+<section class="pain">
+  <div class="pain-inner">
+    <p class="section-label">The real problem</p>
+    <h2>Every tradesperson we spoke to said the same thing.</h2>
+    <div class="pain-grid">
+      <div class="pain-item">
+        <p class="pain-quote">"I lost a £2,000 job because I didn't get back to the customer fast enough. I was on another job and forgot to follow up."</p>
+        <p class="pain-who">— Electrician, UK</p>
+      </div>
+      <div class="pain-item">
+        <p class="pain-quote">"I have unpaid invoices going back 4 months. I send them on WhatsApp and customers just ignore them. I don't have time to chase everyone."</p>
+        <p class="pain-who">— Plumber, Nigeria</p>
+      </div>
+      <div class="pain-item">
+        <p class="pain-quote">"Every time I quote a similar job, I start from scratch. I can't remember what I charged the last guy or what parts I used."</p>
+        <p class="pain-who">— HVAC technician, South Africa</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <p class="section-label" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--accent);margin-bottom:12px">How it works</p>
+  <h2>Built for the job site, not the office.</h2>
+  <p class="how-sub">Three steps. No manual. No training. Just open the app and go.</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">📸</div>
+      <p class="step-title">Photo or voice — done</p>
+      <p class="step-desc">Take a photo of the job or record a 10-second voice note. FixFlow turns it into a professional quote or invoice automatically. No typing needed.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">📅</div>
+      <div class="step-num">02</div>
+      <p class="step-title">Schedule and forget</p>
+      <p class="step-desc">Add the job. FixFlow reminds you the day before, reminds the customer the morning of, and logs everything automatically. No-shows drop. Jobs don't fall through the cracks.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">💰</div>
+      <div class="step-num">03</div>
+      <p class="step-title">Get paid on the spot</p>
+      <p class="step-desc">Send a payment link the moment you finish the job. Customers pay on their phone. You see the money in your account. No chasing. No awkward texts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-inner">
+    <p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--accent);margin-bottom:12px">Everything you need</p>
+    <h2>Everything in one place. Nothing you don't need.</h2>
+    <div class="features-grid">
+      <div class="feature-row">
+        <div class="feature-icon">🧾</div>
+        <div>
+          <p class="feature-title">Instant invoices</p>
+          <p class="feature-desc">Professional PDF invoices from your phone in under 30 seconds. Branded with your name and logo.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">📋</div>
+        <div>
+          <p class="feature-title">Smart quotes</p>
+          <p class="feature-desc">AI generates accurate quotes from job photos. Pulls from your past jobs so pricing is always consistent.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">🔔</div>
+        <div>
+          <p class="feature-title">Automated follow-ups</p>
+          <p class="feature-desc">FixFlow automatically chases unpaid invoices and reminds customers about booked jobs. You stay focused on the work.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">📁</div>
+        <div>
+          <p class="feature-title">Full job history</p>
+          <p class="feature-desc">Every customer, every job, every part used — searchable in seconds. Never quote blind again.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">🗓️</div>
+        <div>
+          <p class="feature-title">Job scheduling</p>
+          <p class="feature-desc">Visual calendar with customer reminders. Double-bookings become impossible. No-shows drop significantly.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">📦</div>
+        <div>
+          <p class="feature-title">Parts tracking</p>
+          <p class="feature-desc">Log materials used on each job. Know your real cost per job so you always price for profit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING TEASER -->
+<section class="pricing">
+  <p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--accent);margin-bottom:12px">Pricing</p>
+  <h2>Less than one job's profit per month.</h2>
+  <p class="pricing-sub">Simple, honest pricing. Cancel anytime. No contracts.</p>
+  <div class="pricing-cards">
+    <div class="price-card">
+      <p class="price-label">Starter</p>
+      <p class="price-amount">$19</p>
+      <p class="price-period">per month</p>
+      <ul class="price-features">
+        <li>Unlimited jobs & customers</li>
+        <li>Invoice & quote builder</li>
+        <li>Job scheduling</li>
+        <li>Payment collection</li>
+        <li>Mobile app (iOS & Android)</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <p class="price-label">⭐ Pro — Most popular</p>
+      <p class="price-amount">$39</p>
+      <p class="price-period">per month</p>
+      <ul class="price-features">
+        <li>Everything in Starter</li>
+        <li>AI photo-to-quote</li>
+        <li>Voice-to-invoice</li>
+        <li>Auto follow-up SMS</li>
+        <li>Full job history & search</li>
+        <li>Parts & materials tracker</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <p class="price-label">Team</p>
+      <p class="price-amount">$49</p>
+      <p class="price-period">per month</p>
+      <ul class="price-features">
+        <li>Everything in Pro</li>
+        <li>Up to 3 team members</li>
+        <li>Job assignment & tracking</li>
+        <li>Team performance reports</li>
+        <li>Priority support</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--ink3);margin-top:24px">Early waitlist members get 3 months free on any plan. Locked in forever.</p>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Ready to stop losing money to admin?</h2>
+  <p>Join hundreds of tradespeople already on the waitlist. Launch is coming soon.</p>
+  <form class="final-form" onsubmit="handleFinalSubmit(event)">
+    <input type="email" id="final-email" placeholder="your@email.com" required/>
+    <button type="submit">Get early access →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="font-size:18px"><span class="logo-dot"></span>FixFlow</div>
+  <p>© 2025 FixFlow. Built for tradespeople, by someone who listened to them.</p>
+  <p><a href="mailto:hello@fixflow.app" style="color:var(--ink3);text-decoration:none">hello@fixflow.app</a></p>
+</footer>
+
+<script>
+// Simple waitlist counter - starts at 147, increments on signup
+let count = 147;
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const trade = document.getElementById('trade').value;
+
+  // In production: replace this with your actual API call
+  // e.g. fetch('/api/waitlist', { method:'POST', body: JSON.stringify({name,email,trade}) })
+  // For now: logs to console + shows success state
+  console.log('Waitlist signup:', { name, email, trade });
+  fetch('https://formspree.io/f/mojbjzpz', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name, email, trade})})
+
+  // Show success
+  document.getElementById('form-content').style.display = 'none';
+  document.getElementById('success').style.display = 'block';
+
+  // Update counter
+  count++;
+  document.querySelector('.count-text strong').textContent = count + ' tradespeople';
+
+  // You can also send to a free service like:
+  // Formspree: fetch('https://formspree.io/f/YOUR_ID', ...)
+  // Loops.so: free email list with API
+  // EmailOctopus: free tier
+}
+
+function handleFinalSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('final-email').value;
+  console.log('Final CTA signup:', email);
+  document.querySelector('.final-form').innerHTML = '<p style="color:white;font-size:16px;font-weight:500">✅ You\'re on the list! We\'ll be in touch.</p>';
+}
+
+// Animate on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'none';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.pain-item, .step-card, .feature-row, .price-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
